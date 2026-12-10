@@ -893,6 +893,55 @@
       cursor: pointer;
     }
 
+    /* ===== YOUTUBE ===== */
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 8px;
+    }
+    .yt-card {
+      display: block;
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .yt-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.12);
+    }
+    .yt-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--light);
+    }
+    .yt-card p {
+      padding: 16px 20px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--dark);
+    }
+    .yt-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 36px;
+    }
+    .yt-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
     /* ===== RESPONSIVE ===== */
     @media (max-width: 900px) {
       nav { display: none; }
@@ -908,6 +957,7 @@
       .showcase-grid { grid-template-columns: 1fr; }
       .hero-btns { flex-direction: column; align-items: stretch; }
       .btn { justify-content: center; }
+      .yt-btns { flex-direction: column; align-items: stretch; }
       .news-item { flex-wrap: wrap; }
       .news-date { min-width: auto; }
     }
@@ -925,6 +975,7 @@
     <nav>
       <a href="#appraisal">査定</a>
       <a href="#purchase">買取</a>
+      <a href="#youtube">動画</a>
       <a href="#auction">オークション</a>
       <a href="#parts">パーツ取付</a>
       <a href="#news">お知らせ</a>
@@ -942,6 +993,7 @@
   <a href="#home" onclick="closeNav()">ホーム</a>
   <a href="#appraisal" onclick="closeNav()">査定</a>
   <a href="#purchase" onclick="closeNav()">買取</a>
+  <a href="#youtube" onclick="closeNav()">相場動画</a>
   <a href="#auction" onclick="closeNav()">オークション代行</a>
   <a href="#parts" onclick="closeNav()">パーツ取付</a>
   <a href="#news" onclick="closeNav()">お知らせ</a>
@@ -1140,6 +1192,36 @@
   </div>
 </section>
 
+<!-- YOUTUBE -->
+<section id="youtube" class="cream">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">YouTube</span>
+      <h2 class="section-title">相場を<span class="accent">動画</span>で公開中</h2>
+      <p class="section-desc">YouTubeチャンネル「グッとくるま」で、業者オークションの実際の取引データをもとに、人気車の相場と残価率を解説しています</p>
+    </div>
+    <div class="yt-grid">
+      <a class="yt-card" href="https://youtu.be/TQey6a4vXD4" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/TQey6a4vXD4/mqdefault.jpg" alt="ランクル250 ディーゼル｜12月まであと1か月、順番が入れ替わりました" width="320" height="180" loading="lazy">
+        <p>ランクル250 ディーゼル｜12月まであと1か月、順番が入れ替わりました</p>
+      </a>
+      <a class="yt-card" href="https://youtu.be/HmEi5QWviAQ" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/HmEi5QWviAQ/mqdefault.jpg" alt="ランクルFJ｜8月24日で新車の入口が閉じました" width="320" height="180" loading="lazy">
+        <p>ランクルFJ｜8月24日で新車の入口が閉じました</p>
+      </a>
+      <a class="yt-card" href="https://youtu.be/PyzMGzdmxIE" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/PyzMGzdmxIE/mqdefault.jpg" alt="新型パジェロ｜10月1日に予約開始、値段は10月29日" width="320" height="180" loading="lazy">
+        <p>新型パジェロ｜10月1日に予約開始、値段は10月29日</p>
+      </a>
+    </div>
+    <div class="yt-btns">
+      <a href="https://youtube.com/channel/UC7CGtNCKBI8oW9-Otx78HSw?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-secondary">▶ チャンネルを見る</a>
+      <a href="#appraisal" class="btn btn-primary">📱 動画で見た車の買取額をLINEで聞く</a>
+    </div>
+    <p class="yt-note">動画の相場は業者間の取引価格です。実際の買取額は、お車の状態を見てご案内します。</p>
+  </div>
+</section>
+
 <!-- AUCTION -->
 <section id="auction" class="alt">
   <div class="section-inner">
@@ -1308,6 +1390,7 @@
       <a href="https://instagram.com/alphatrueshop" target="_blank" rel="noopener" class="sns-btn">📷 Instagram</a>
       <a href="https://lin.ee/uqH6LIy" target="_blank" rel="noopener" class="sns-btn">💬 LINE</a>
       <a href="https://facebook.com/alphatrueshop" target="_blank" rel="noopener" class="sns-btn">👤 Facebook</a>
+      <a href="https://youtube.com/channel/UC7CGtNCKBI8oW9-Otx78HSw" target="_blank" rel="noopener" class="sns-btn">▶ YouTube</a>
     </div>
   </div>
 </section>
